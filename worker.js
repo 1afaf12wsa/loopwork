@@ -75,6 +75,11 @@ export async function handleWaitlist(request, env) {
   // Answer as if it worked, so the bot has nothing to learn.
   if (website) return json({ ok: true, position: 0 });
 
+  // The handle is what we read to write the free chapter, so it is required.
+  if (typeof company !== 'string' || !company.trim().replace(/^@+/, '')) {
+    return json({ ok: false, error: 'Please add your Instagram handle, so we know whose posts to read.' }, 400);
+  }
+
   if (typeof email !== 'string' || !EMAIL_RE.test(email.trim())) {
     return json({ ok: false, error: 'Please enter a valid email address.' }, 400);
   }

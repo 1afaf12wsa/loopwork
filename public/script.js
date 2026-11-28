@@ -9,28 +9,53 @@ function setupApplyForm(form) {
   const honeypot = form.querySelector('input[name="hp_note"]');
   const originalLabel = buttonLabel.textContent;
 
+  function showError(message, field) {
+    note.textContent = message;
+    note.classList.remove('is-success');
+    note.classList.add('is-error');
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  }
+  [handleInput, emailInput].forEach((field) => {
+    if (field) field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = emailInput.value.trim();
+    const handle = handleInput ? handleInput.value.trim() : '';
 
     note.classList.remove('is-error', 'is-success');
+
+    // The handle is what we read to write the chapter, so ask for it before sending.
+    if (handleInput && !handle.replace(/^@+/, '')) {
+      showError(HANDLE_MISSING, handleInput);
+      return;
+    }
+
     button.disabled = true;
     buttonLabel.textContent = 'Sending…';
 
+    // Only our own short, friendly messages (400 answers from /api/waitlist) are shown as they are.
+    // Anything else (a network drop, a 502 page, HTML instead of JSON) gets the general message.
+    let message = SEND_FAILED;
     try {
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
-          company: handleInput ? handleInput.value.trim() : '',
+          company: handle,
           website: honeypot.value,
         }),
       });
-      const data = await res.json();
+      let data = null;
+      try { data = await res.json(); } catch (_) { data = null; }
 
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || 'Something went wrong.');
+      if (!res.ok || !data || data.ok !== true) {
+        if (res.status === 400 && data && typeof data.error === 'string' && data.error.length < 160) {
+          message = data.error;
+        }
+        throw new Error('signup failed');
       }
 
       emailInput.value = '';
@@ -40,14 +65,18 @@ function setupApplyForm(form) {
         ? "You're already on our list, we'll be in touch shortly."
         : "Thanks. We'll read your posts and come back with a book idea and a free chapter.";
       note.classList.add('is-success');
-    } catch (err) {
+    } catch (_) {
       button.disabled = false;
       buttonLabel.textContent = originalLabel;
-      note.textContent = err.message || 'Something went wrong. Please try again.';
-      note.classList.add('is-error');
+      const field = message === SEND_FAILED ? null
+        : /handle/i.test(message) ? handleInput : /email/i.test(message) ? emailInput : null;
+      showError(message, field);
     }
   });
 }
+
+const SEND_FAILED = 'Something went wrong. Please try again, or email hello@loopworkbooks.com.';
+const HANDLE_MISSING = 'Please add your Instagram handle, so we know whose posts to read.';
 
 document.querySelectorAll('.apply-form').forEach(setupApplyForm);
 

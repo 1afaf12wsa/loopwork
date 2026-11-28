@@ -5,6 +5,23 @@
   document.querySelectorAll('.untie').forEach(function (box) {
     var v = box.querySelector('video');
     if (!v) return;
+    // The clip ships with preload="none" (about 800 KB) and starts loading only once the
+    // bookcase is about a screen away, so visitors who never reach the shelf never download it.
+    var loaded = false;
+    function warm() {
+      if (loaded) return;
+      loaded = true;
+      v.preload = 'auto';
+      v.load();
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { warm(); io.disconnect(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(box.closest('.bookcase') || box);
+    } else {
+      warm();
+    }
     var raf = null;
     function stopRewind() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
     function forward() {

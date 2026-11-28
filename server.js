@@ -83,6 +83,11 @@ app.post('/api/waitlist', async (req, res) => {
       return res.json({ ok: true, position: 0 });
     }
 
+    // The handle is what we read to write the free chapter, so it is required.
+    if (typeof company !== 'string' || !company.trim().replace(/^@+/, '')) {
+      return res.status(400).json({ ok: false, error: 'Please add your Instagram handle, so we know whose posts to read.' });
+    }
+
     if (typeof email !== 'string' || !EMAIL_RE.test(email.trim())) {
       return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
     }

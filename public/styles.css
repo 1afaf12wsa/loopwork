@@ -69,6 +69,8 @@ a { color: var(--rose-deep); }
 .btn:hover { background: #9c3859; transform: translateY(-1px); }
 .btn:disabled { opacity: .6; cursor: default; transform: none; }
 .btn-small { padding: 9px 16px; font-size: 14px; box-shadow: none; }
+/* keyboard focus: one clear plum ring on every button, the same in Chrome and Safari (28 Nov a11y) */
+.btn:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
 /* ---------- hero ---------- */
 .hero {
@@ -98,8 +100,8 @@ a { color: var(--rose-deep); }
   border: 1px solid var(--line); border-radius: 10px;
   background: var(--paper); color: var(--ink);
 }
-.apply-form input::placeholder { color: #b4a2ad; }
-.apply-form input:focus { outline: 2px solid var(--rose-mid); border-color: var(--rose); }
+.apply-form input::placeholder { color: #857280; }
+.apply-form input:focus { outline: 2px solid var(--rose-deep); outline-offset: 1px; border-color: var(--rose-deep); }
 .apply-form.wide { max-width: 620px; margin: 24px 0 0; }
 .field-website { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -128,6 +130,17 @@ a { color: var(--rose-deep); }
   font-family: 'Fraunces', Georgia, serif; font-size: 23px; line-height: 1.45;
   margin: 0; font-weight: 300;
 }
+
+/* ---------- review ---------- */
+.review { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.review-inner { max-width: 760px; margin: 0 auto; padding: 46px 24px 42px; text-align: center; }
+.review blockquote { margin: 0; }
+.review blockquote p { font-family: 'Fraunces', Georgia, serif; font-size: 26px; line-height: 1.4; font-weight: 400; color: var(--plum); margin: 0; }
+.review figcaption { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; text-align: left; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+.review figcaption img { width: 40px; height: 60px; object-fit: cover; border-radius: 3px; box-shadow: 0 2px 6px rgba(58,34,51,.18); flex: none; }
+.review figcaption b { color: var(--ink); font-weight: 600; }
+.review figcaption a { color: var(--rose-deep); }
+@media (max-width: 600px) { .review blockquote p { font-size: 21px; } .review-inner { padding: 36px 20px 32px; } }
 
 /* ---------- sections ---------- */
 .section { max-width: var(--max-width); margin: 0 auto; padding: 70px 24px; }
@@ -230,10 +243,17 @@ a { color: var(--rose-deep); }
   color: #fff; margin: 0 0 4px;
 }
 .next-steps p { font-size: 14.5px; line-height: 1.55; color: #cdb5c1; margin: 0; }
+.next-quote { margin: 26px 0 0; padding-top: 20px; border-top: 1px solid rgba(243,230,236,.18); }
+.next-quote blockquote { margin: 0; }
+.next-quote blockquote p { font-family: 'Fraunces', Georgia, serif; font-size: 19px; line-height: 1.4; color: #fff; margin: 0; }
+.next-quote figcaption { margin-top: 8px; font-size: 13.5px; color: #cdb5c1; }
+.next-quote figcaption a { color: var(--rose-mid); }
 .apply-band .form-note { max-width: 40em; margin: 14px 0 0; }
 
 /* ---------- footer ---------- */
 .footer { background: var(--plum); color: #e6d6de; margin-top: 20px; }
+/* home page: the sand apply band meets the footer directly, no 20px cream strip between them (28 Nov) */
+main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
 .footer-inner {
   max-width: var(--max-width); margin: 0 auto; padding: 40px 24px;
   display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap;
@@ -435,7 +455,7 @@ a { color: var(--rose-deep); }
 .earn-field input, .earn-field select { font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); background: var(--cream);
   border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 150px; }
 .earn-field[hidden] { display: none; }
-.earn-field input:focus, .earn-field select:focus { outline: 2px solid var(--rose-mid); border-color: var(--rose); }
+.earn-field input:focus, .earn-field select:focus { outline: 2px solid var(--rose-deep); outline-offset: 1px; border-color: var(--rose-deep); }
 .earn-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .earn-table th, .earn-table td { text-align: left; padding: 12px 10px; border-top: 1px solid var(--line); }
 .earn-table thead th { font-size: 12.5px; font-weight: 600; color: var(--soft); border-top: 0; vertical-align: bottom; }
