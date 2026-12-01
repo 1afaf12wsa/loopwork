@@ -1,6 +1,6 @@
 # Builds /terms (EN), /regulamin (PL) and /refunds for loopworkbooks.com from privacy.html's head, header and footer.
 # Content follows his real practice: site FAQ + deal cards, the Patty agreement (net sales, 30-day notice, 14-day buyer
-# refunds), the 22 Nov refund rule (first half back if the $199 book isn't approved) and the Black Week offer.
+# refunds), the 22 Nov refund rule (first half back if the $199 book isn't approved).
 # Not reviewed by a lawyer.
 import os, re
 os.chdir(r'F:\Claude\loopwork\public')
@@ -14,8 +14,8 @@ header = priv[priv.index('<header class="nav">'):priv.index('</header>') + len('
 footer = priv[priv.index('<footer class="footer">'):priv.index('</footer>') + len('</footer>')]
 script_tag = re.search(r'<script src="/script.js[^"]*"></script>', priv).group(0)
 
-UPDATED_EN = '22 November 2026'
-UPDATED_PL = '22 listopada 2026'
+UPDATED_EN = '1 December 2026'
+UPDATED_PL = '1 grudnia 2026'
 
 def toc(body, label):
     # A linked contents list built from the numbered sections, placed before the first one.
@@ -30,9 +30,10 @@ def toc(body, label):
 def page(path, lang, title, body):
     if path in ('terms.html', 'regulamin.html'):
         body = toc(body, 'Contents' if lang == 'en' else 'Spis treści')
+    skip = '<a class="skip-link" href="#main">%s</a>\n' % ('Skip to content' if lang == 'en' else 'Przejdź do treści')
     h = head.replace('<html lang="en">', '<html lang="%s">' % lang)
     s = (h + '<title>%s</title>\n<meta name="robots" content="noindex">\n' % title + head_rest
-         + '<body>\n' + header + '\n<main class="section narrow legal">\n' + body.strip('\n') + '\n</main>\n\n'
+         + '<body>\n' + skip + header + '\n<main id="main" class="section narrow legal">\n' + body.strip('\n') + '\n</main>\n\n'
          + footer + '\n' + script_tag + '\n</body>\n</html>\n')
     if lang == 'pl':
         s = s.replace('<header class="nav">', '<header class="nav" lang="en">', 1).replace('<footer class="footer">', '<footer class="footer" lang="en">', 1)
@@ -63,7 +64,7 @@ TERMS = '''
 
   <h2 id="share">5. Share the sales (no upfront cost)</h2>
   <ul>
-    <li>You pay nothing. We write, design and launch the book, and we split net sales 50/50 from the first sale. During Black Friday week the split is 60/40 in your favour (section 7).</li>
+    <li>You pay nothing. We write, design and launch the book, and we split net sales 50/50 from the first sale.</li>
     <li>"Net sales" means what buyers pay, minus sales tax or VAT where it applies, card and platform fees, refunds and chargebacks.</li>
     <li>The book sells through our shared Whop page. Whop splits each sale automatically and puts your share into your own Whop balance, which you can withdraw whenever you like.</li>
     <li>You get three review rounds plus a final check.</li>
@@ -73,34 +74,27 @@ TERMS = '''
 
   <h2 id="own">6. Own it outright (one-time fee)</h2>
   <ul>
-    <li>You pay a one-time fee per book and keep every sale, after store fees. The fee is $199 a book for your first 3 books if you start by 31 December 2026. From 1 January 2027 it is $290 a book. During Black Friday week it is $149 (section 7). We confirm your price in writing before you pay anything.</li>
+    <li>You pay a one-time fee per book and keep every sale, after store fees. The fee is $199 a book for your first 3 books if you start by 31 December 2026. From 1 January 2027 it is $290 a book. We confirm your price in writing before you pay anything.</li>
     <li>You pay half when you start and half when you approve the finished book. Payments go through Whop.</li>
     <li>You get two review rounds plus a typo check.</li>
     <li>Once you have paid in full, the book is yours to sell or give away anywhere. We set up the sales page in your own Whop account and give you the final files.</li>
-    <li>If you don't approve the book, you don't pay the second half, and we refund the first half (section 9).</li>
+    <li>If you don't approve the book, you don't pay the second half, and we refund the first half (section 8).</li>
   </ul>
 
-  <h2 id="black-week">7. Black Friday week offer, until 30 November 2026</h2>
-  <ul>
-    <li><strong>Share the sales:</strong> you keep 60% of net sales and we keep 40%, for as long as that book sells with us.</li>
-    <li><strong>Own it outright:</strong> $149 a book instead of $199.</li>
-    <li>To get it, ask for your free chapter, or tell us you want to go ahead, by 30 November 2026 at 23:59 Polish time. Then start the book by 31 December 2026: for Share the sales, by confirming in writing; for Own it outright, by paying the first half.</li>
-  </ul>
-
-  <h2 id="timing">8. Timing and changes</h2>
+  <h2 id="timing">7. Timing and changes</h2>
   <ul>
     <li>The free chapter usually takes a few days. A full first draft takes about two weeks, then as long as your reviews take. These are estimates, not fixed deadlines. If something delays us, we tell you.</li>
     <li>Changes beyond the review rounds of your deal, new chapters, or a new edition later are agreed with you before we do them.</li>
   </ul>
 
-  <h2 id="refunds">9. Refunds and your right to withdraw</h2>
+  <h2 id="refunds">8. Refunds and your right to withdraw</h2>
   <ul>
     <li><strong>Own it outright:</strong> until you approve the book, you can stop at any time. If you stop, or don't approve the finished book, we refund the half you paid upfront in full, within 14 days of you telling us, to the payment method you used. If we can't deliver the book for any reason, we refund everything you paid.</li>
     <li><strong>Share the sales:</strong> you don't pay us anything, so there is nothing to refund.</li>
     <li id="withdraw"><strong>Your legal right to withdraw:</strong> if you are a consumer, or a sole trader for whom this agreement is not part of your professional activity, you can withdraw within 14 days of making the agreement, without giving a reason. Email us, or use the model form at the end of these terms. Our refund promise above goes further than this right: until you approve the book, you get your upfront payment back in full. If you ask us to start straight away and then approve the finished book and pay in full within those 14 days, the service is complete and the right to withdraw ends.</li>
   </ul>
 
-  <h2 id="content">10. Your content, the book and AI</h2>
+  <h2 id="content">9. Your content, the book and AI</h2>
   <ul>
     <li>Your content stays yours: your writing, photos, methods and name. You let us use it only to make, sell and promote your book, and we only publish promotion you have approved.</li>
     <li>You confirm that the content you give us is yours, or that you have the right to use it.</li>
@@ -110,20 +104,20 @@ TERMS = '''
     <li>We don't make books that give medical, legal or financial advice.</li>
   </ul>
 
-  <h2 id="readers">11. Buying one of our books</h2>
+  <h2 id="readers">10. Buying one of our books</h2>
   <ul>
     <li>Our books are digital (PDF). Whop runs the checkout and delivers the file.</li>
     <li>Books on our Whop page (whop.com/loopworkbooks) are sold by us together with the author. Books on an author's own Whop page are sold by that author, under their own terms.</li>
     <li>For a book bought from our page: if you change your mind, ask within 14 days of buying and we refund you. If the file doesn't open, or the book isn't what its page described, we fix it or refund you. Email <a href="mailto:hello@loopworkbooks.com">hello@loopworkbooks.com</a> from the email you bought with.</li>
   </ul>
 
-  <h2 id="complaints">12. Complaints</h2>
+  <h2 id="complaints">11. Complaints</h2>
   <p>Email <a href="mailto:hello@loopworkbooks.com">hello@loopworkbooks.com</a>, tell us what went wrong and what you would like us to do. We reply within 14 days. If you are a consumer, you can also get free help from a consumer ombudsman (in Poland, the <span lang="pl">miejski</span> or <span lang="pl">powiatowy rzecznik konsumentów</span>) or the Trade Inspection (<span lang="pl">Inspekcja Handlowa</span>). More information is at <a href="https://uokik.gov.pl" target="_blank" rel="noopener">uokik.gov.pl</a>. In the EU, the European Consumer Centre in your country can help with cross-border problems.</p>
 
-  <h2 id="responsibility">13. Responsibility</h2>
+  <h2 id="responsibility">12. Responsibility</h2>
   <p>We don't promise any number of sales. Each of us pays our own taxes on our share. If something goes wrong because of us, our responsibility is limited to what you paid us for that book. This limit doesn't apply to your rights as a consumer, or to harm caused on purpose or through gross negligence.</p>
 
-  <h2 id="law">14. Law, language and changes</h2>
+  <h2 id="law">13. Law, language and changes</h2>
   <ul>
     <li>Polish law applies. If you are a consumer living in another country, you keep the protections your own country's law gives you.</li>
     <li>If we disagree, we first try to sort it out by talking. If that doesn't work, the court that has jurisdiction under the law decides.</li>
@@ -166,7 +160,7 @@ REG = '''
 
   <h2 id="podzial">5. Wariant „Dzielimy się sprzedażą” (bez opłaty z góry)</h2>
   <ul>
-    <li>Nic nie płacisz. Piszemy, projektujemy i wprowadzamy książkę do sprzedaży, a przychód netto dzielimy 50/50 od pierwszej sprzedaży. W czasie Black Week podział wynosi 60/40 na Twoją korzyść (punkt 7).</li>
+    <li>Nic nie płacisz. Piszemy, projektujemy i wprowadzamy książkę do sprzedaży, a przychód netto dzielimy 50/50 od pierwszej sprzedaży.</li>
     <li>„Przychód netto” to kwota zapłacona przez kupujących, pomniejszona o podatek od sprzedaży lub VAT (jeśli dotyczy), opłaty kartowe i opłaty platformy, zwroty oraz obciążenia zwrotne (chargebacki).</li>
     <li>Książka jest sprzedawana przez naszą wspólną stronę na Whop. Whop automatycznie dzieli każdą sprzedaż i przekazuje Twoją część na Twoje saldo Whop, które możesz wypłacić w dowolnym momencie.</li>
     <li>Masz trzy rundy poprawek oraz końcowe sprawdzenie.</li>
@@ -176,34 +170,27 @@ REG = '''
 
   <h2 id="na-wlasnosc">6. Wariant „Książka na własność” (jednorazowa opłata)</h2>
   <ul>
-    <li>Płacisz jednorazową opłatę za książkę i zatrzymujesz całą sprzedaż, po opłatach sklepu. Opłata wynosi 199 USD za książkę za Twoje pierwsze 3 książki, jeśli zaczniesz do 31 grudnia 2026 r. Od 1 stycznia 2027 r. wynosi 290 USD za książkę. W czasie Black Week wynosi 149 USD (punkt 7). Zanim cokolwiek zapłacisz, potwierdzamy Twoją cenę na piśmie.</li>
+    <li>Płacisz jednorazową opłatę za książkę i zatrzymujesz całą sprzedaż, po opłatach sklepu. Opłata wynosi 199 USD za książkę za Twoje pierwsze 3 książki, jeśli zaczniesz do 31 grudnia 2026 r. Od 1 stycznia 2027 r. wynosi 290 USD za książkę. Zanim cokolwiek zapłacisz, potwierdzamy Twoją cenę na piśmie.</li>
     <li>Płacisz połowę na start i połowę po zaakceptowaniu gotowej książki. Płatności przechodzą przez Whop.</li>
     <li>Masz dwie rundy poprawek oraz korektę literówek.</li>
     <li>Po zapłacie całości książka należy do Ciebie: możesz ją sprzedawać lub rozdawać gdziekolwiek. Konfigurujemy stronę sprzedaży na Twoim własnym koncie Whop i przekazujemy Ci pliki końcowe.</li>
-    <li>Jeśli nie zaakceptujesz książki, nie płacisz drugiej połowy, a my zwracamy pierwszą (punkt 9).</li>
+    <li>Jeśli nie zaakceptujesz książki, nie płacisz drugiej połowy, a my zwracamy pierwszą (punkt 8).</li>
   </ul>
 
-  <h2 id="black-week">7. Oferta Black Week, do 30 listopada 2026 r.</h2>
-  <ul>
-    <li><strong>Dzielimy się sprzedażą:</strong> zatrzymujesz 60% przychodu netto, a my 40%, przez cały czas, gdy ta książka sprzedaje się u nas.</li>
-    <li><strong>Książka na własność:</strong> 149 USD za książkę zamiast 199 USD.</li>
-    <li>Aby skorzystać z oferty, poproś o darmowy rozdział albo napisz nam, że chcesz zacząć, do 30 listopada 2026 r. do godziny 23:59 czasu polskiego. Następnie rozpocznij książkę do 31 grudnia 2026 r.: w wariancie „Dzielimy się sprzedażą” przez potwierdzenie na piśmie, a w wariancie „Książka na własność” przez zapłatę pierwszej połowy.</li>
-  </ul>
-
-  <h2 id="terminy">8. Terminy i zmiany</h2>
+  <h2 id="terminy">7. Terminy i zmiany</h2>
   <ul>
     <li>Darmowy rozdział zwykle zajmuje kilka dni. Pierwsza pełna wersja książki zajmuje około dwóch tygodni, a potem tyle, ile trwają Twoje poprawki. To szacunki, a nie sztywne terminy. Jeśli coś nas opóźni, informujemy Cię o tym.</li>
     <li>Zmiany wykraczające poza rundy poprawek Twojego wariantu, nowe rozdziały lub późniejsze nowe wydanie uzgadniamy z Tobą przed wykonaniem.</li>
   </ul>
 
-  <h2 id="zwroty">9. Zwroty i prawo odstąpienia od umowy</h2>
+  <h2 id="zwroty">8. Zwroty i prawo odstąpienia od umowy</h2>
   <ul>
     <li><strong>Książka na własność:</strong> dopóki nie zaakceptujesz książki, możesz zrezygnować w dowolnym momencie. Jeśli zrezygnujesz albo nie zaakceptujesz gotowej książki, zwracamy w całości połowę zapłaconą z góry, w ciągu 14 dni od Twojej informacji, tą samą metodą płatności. Jeśli z jakiegokolwiek powodu nie możemy dostarczyć książki, zwracamy wszystko, co zapłaciłeś.</li>
     <li><strong>Dzielimy się sprzedażą:</strong> nic nam nie płacisz, więc nie ma czego zwracać.</li>
     <li id="odstapienie"><strong>Ustawowe prawo odstąpienia:</strong> jeśli jesteś konsumentem albo przedsiębiorcą na prawach konsumenta (osobą fizyczną, dla której umowa nie ma charakteru zawodowego), możesz odstąpić od umowy w ciągu 14 dni od jej zawarcia, bez podawania przyczyny. Napisz do nas e-mail albo użyj wzoru formularza na końcu regulaminu. Nasza obietnica zwrotu idzie dalej niż to prawo: dopóki nie zaakceptujesz książki, odzyskujesz całą wpłatę z góry. Jeśli poprosisz nas o rozpoczęcie pracy od razu, a następnie zaakceptujesz gotową książkę i zapłacisz całość w ciągu tych 14 dni, usługa jest w pełni wykonana i prawo odstąpienia wygasa.</li>
   </ul>
 
-  <h2 id="tresci">10. Twoje treści, książka i AI</h2>
+  <h2 id="tresci">9. Twoje treści, książka i AI</h2>
   <ul>
     <li>Twoje treści pozostają Twoje: teksty, zdjęcia, metody i nazwisko. Pozwalasz nam ich używać tylko do przygotowania, sprzedaży i promocji Twojej książki, a promocję publikujemy wyłącznie po Twojej akceptacji.</li>
     <li>Potwierdzasz, że przekazane nam treści są Twoje albo że masz prawo z nich korzystać.</li>
@@ -213,20 +200,20 @@ REG = '''
     <li>Nie przygotowujemy książek z poradami medycznymi, prawnymi ani finansowymi.</li>
   </ul>
 
-  <h2 id="czytelnicy">11. Zakup jednej z naszych książek</h2>
+  <h2 id="czytelnicy">10. Zakup jednej z naszych książek</h2>
   <ul>
     <li>Nasze książki są cyfrowe (PDF). Whop obsługuje płatność i dostarcza plik.</li>
     <li>Książki na naszej stronie Whop (whop.com/loopworkbooks) sprzedajemy my wspólnie z autorem. Książki na własnej stronie Whop autora sprzedaje ten autor, na swoich warunkach.</li>
     <li>Książka kupiona na naszej stronie: jeśli zmienisz zdanie, napisz w ciągu 14 dni od zakupu, a zwrócimy pieniądze. Jeśli plik się nie otwiera albo książka nie jest taka, jak opisano na jej stronie, naprawimy to albo zwrócimy pieniądze. Napisz na <a href="mailto:hello@loopworkbooks.com">hello@loopworkbooks.com</a> z adresu e-mail użytego przy zakupie.</li>
   </ul>
 
-  <h2 id="reklamacje">12. Reklamacje</h2>
+  <h2 id="reklamacje">11. Reklamacje</h2>
   <p>Napisz na <a href="mailto:hello@loopworkbooks.com">hello@loopworkbooks.com</a>, co poszło nie tak i czego od nas oczekujesz. Odpowiadamy w ciągu 14 dni. Jeśli jesteś konsumentem, możesz też skorzystać z bezpłatnej pomocy miejskiego lub powiatowego rzecznika konsumentów albo Inspekcji Handlowej, a także z pozasądowych sposobów rozwiązywania sporów, np. stałych polubownych sądów konsumenckich. Więcej informacji znajdziesz na <a href="https://uokik.gov.pl" target="_blank" rel="noopener">uokik.gov.pl</a>. W sprawach transgranicznych w UE pomaga Europejskie Centrum Konsumenckie.</p>
 
-  <h2 id="odpowiedzialnosc">13. Odpowiedzialność</h2>
+  <h2 id="odpowiedzialnosc">12. Odpowiedzialność</h2>
   <p>Nie obiecujemy żadnej liczby sprzedanych egzemplarzy. Każde z nas samo rozlicza podatki od swojej części. Jeśli coś pójdzie nie tak z naszej winy, nasza odpowiedzialność jest ograniczona do kwoty, którą zapłaciłeś nam za daną książkę. To ograniczenie nie dotyczy Twoich praw jako konsumenta ani szkód wyrządzonych umyślnie lub z rażącego niedbalstwa.</p>
 
-  <h2 id="prawo">14. Prawo, język i zmiany</h2>
+  <h2 id="prawo">13. Prawo, język i zmiany</h2>
   <ul>
     <li>Obowiązuje prawo polskie. Jeśli jesteś konsumentem mieszkającym w innym kraju, zachowujesz ochronę, którą daje Ci prawo Twojego kraju.</li>
     <li>W razie sporu najpierw próbujemy porozumieć się w rozmowie. Jeśli to się nie uda, spór rozstrzyga sąd właściwy według przepisów prawa.</li>

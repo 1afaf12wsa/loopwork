@@ -143,12 +143,11 @@ document.querySelectorAll('.apply-form').forEach(setupApplyForm);
   const even = document.getElementById('earn-even');
   if (!f || !p || !rows.length) return;
   const RATE = 6 / 2102;
-  // Black Week (until 30 Nov 2026): $149 and a 60/40 split in the creator's favour. Same cutoff as promo.js.
-  const BW = Date.now() < Date.parse('2026-12-01T08:00:00Z');
-  const FEE = BW ? 149 : (Date.now() < Date.parse('2027-01-01T12:00:00Z') ? 199 : 290);
+  // $199 a book if they start by 31 December 2026, $290 from 1 January 2027.
+  const FEE = Date.now() < Date.parse('2027-01-01T12:00:00Z') ? 199 : 290;
   const OWN = 17.80 / 19;
-  const SPLIT = OWN * (BW ? 0.6 : 0.5);
-  const SPLIT_NAME = BW ? '60/40' : '50/50';
+  const SPLIT = OWN * 0.5;
+  const SPLIT_NAME = '50/50';
   document.querySelectorAll('.earn-split').forEach((el) => { el.textContent = SPLIT_NAME; });
   document.querySelectorAll('.earn-fee').forEach((el) => { el.textContent = '$' + FEE; });
   const money = (n) => '$' + Math.round(n).toLocaleString('en-US');

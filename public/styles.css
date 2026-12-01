@@ -481,15 +481,6 @@ main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
 .faq summary { min-height: 44px; }
 @media (max-width: 640px) { .btn-small { padding-top: 11px; padding-bottom: 11px; } }
 
-/* Black Week bar and card lines (removed by promo.js after 30 Nov) */
-.promo-bar { background: var(--rose-deep); text-align: center; font-size: 14px; line-height: 1.4; }
-.promo-bar a { display: block; padding: 9px 16px; color: #fff; text-decoration: none; }
-.promo-bar u { text-underline-offset: 3px; white-space: nowrap; }
-.promo-bar .pb-short { display: none; }
-@media (max-width: 640px) { .promo-bar .pb-long { display: none; } .promo-bar .pb-short { display: inline; } .promo-bar { font-size: 13.5px; } .promo-bar a { padding: 8px 12px; } }
-.deal-promo { display: inline-block; margin: -4px 0 14px; padding: 6px 10px; border-radius: 8px; background: var(--rose-soft); color: #8e2f50; font-size: 14px; font-weight: 600; }
-.deal-promo a { color: inherit; }
-
 /* real launch numbers in the hero */
 .hero-proof { margin: 14px 0 0; padding: 10px 14px; background: var(--paper); border-left: 3px solid var(--rose); border-radius: 0 10px 10px 0; font-size: 15px; color: var(--plum); }
 .hero-proof a { color: #8e2f50; font-weight: 600; white-space: nowrap; }
@@ -506,12 +497,6 @@ main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
 .legal-meta { color: var(--soft); font-size: 14.5px; }
 .legal-form { margin: 0 0 20px; padding: 14px 18px; background: var(--paper); border-left: 3px solid var(--rose); border-radius: 0 12px 12px 0; }
 .legal-form p { margin: 0 0 8px; }
-
-/* Black Friday week: .bw-only shows during the week, .bw-after replaces it once html.bw-over is set (head script) */
-.bw-after { display: none; }
-.bw-over .bw-only { display: none !important; }
-.bw-over .bw-after { display: revert; }
-.deal-price .was { color: var(--soft); font-size: .62em; font-weight: 500; margin-right: .15em; }
 
 /* "What you get" is shorter on phones */
 @media (max-width: 640px) {
@@ -577,8 +562,6 @@ main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
 .how-body h3 { margin: 0 0 8px; font-size: 19px; color: var(--plum); }
 .how-body p:last-child { margin: 0; font-size: 14.5px; line-height: 1.55; color: #5d4b57; }
 
-.deal-banner { display: inline-block; margin: 0 0 18px; background: var(--rose-soft); color: #8e2f50; font-size: 15px; font-weight: 600; padding: 10px 14px; border-radius: 10px; }
-.deal-banner a { color: inherit; }
 .deal-table-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
 .deal-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
 .deal-table th, .deal-table td { text-align: left; vertical-align: top; padding: 15px 22px; border-top: 1px solid var(--line); color: var(--plum); }
@@ -593,7 +576,6 @@ main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
 .dt-price { display: block; margin-top: 6px; font-family: 'Fraunces', Georgia, serif; font-size: 38px; font-weight: 600; line-height: 1.1; color: var(--rose-deep); }
 .dt-price.plain { color: var(--plum); }
 .dt-price small { font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 500; color: var(--soft); }
-.dt-price .was { color: var(--soft); font-size: .58em; font-weight: 500; }
 .deals { display: none; }
 
 @media (max-width: 1100px) { .how-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -613,7 +595,6 @@ main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
   .numbers-inner { padding: 40px 20px; gap: 24px; }
   .deal-table-wrap { display: none; }
   .deals { display: grid; }
-  .deal-banner { display: none; }
 }
 @media (max-width: 640px) { .how-cards { grid-template-columns: 1fr; } .how-art { height: 150px; } }
 
@@ -661,8 +642,6 @@ main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
   .book-item h2 { font-size: 26px; }
   .bi-about { font-size: 16px; }
 }
-/* the Black Friday price spans inside .deal-price keep the big price style (the plain span rule is for "once, per book") */
-.deal-price > .bw-only, .deal-price > .bw-after { font-family: 'Fraunces', Georgia, serif; font-size: inherit; font-weight: inherit; color: inherit; }
 
 /* ================= shelf v8 (23 Nov): two-shelf photo, open book zooms forward with an info card, dim spotlight; phones get a bottom sheet ================= */
 .bookcase { --cw: min(1440px, calc(100vw - 48px), 150vh); overflow: hidden; }
@@ -735,3 +714,14 @@ main:has(> section.apply-band:last-of-type) + .footer { margin-top: 0; }
 
 /* while a book is open, the faded plaques must not catch clicks meant for the open book or its card */
 .bookcase:has(.book3d.is-open, .book3d:focus-visible, .shelf-card:focus-within) .slot-label { pointer-events: none; }
+
+/* 1 Dec design + a11y pass: skip link, phone header button on the right, 16px fields on phones (no iOS zoom), 3:1 field edges */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--plum); color: #fff; font-weight: 600; border-radius: 10px; text-decoration: none; }
+.skip-link:focus { top: 12px; outline: 3px solid var(--rose); outline-offset: 2px; }
+main:target, main:focus { outline: none; }
+.nw { white-space: nowrap; }
+.apply-form input[type="text"], .apply-form input[type="email"], .earn-field input, .earn-field select { border-color: #8f7b89; }
+@media (max-width: 900px) {
+  .nav .btn-small { margin-left: auto; }
+  .apply-form input[type="text"], .apply-form input[type="email"] { font-size: 16px; }
+}
