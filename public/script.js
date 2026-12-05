@@ -46,6 +46,7 @@ function setupApplyForm(form) {
           email,
           company: handle,
           website: honeypot.value,
+          source: (new URLSearchParams(location.search).get('c') || '').slice(0, 20),
         }),
       });
       let data = null;
