@@ -725,3 +725,29 @@ main:target, main:focus { outline: none; }
   .nav .btn-small { margin-left: auto; }
   .apply-form input[type="text"], .apply-form input[type="email"] { font-size: 16px; }
 }
+
+/* 5 Dec design + a11y pass (home + /bridget, phone first) */
+/* headings: no one-word last lines ("...for / you") */
+.section-title, .how-body h3, .cs-list h3, .next-steps h3 { text-wrap: balance; }
+/* two-line headings on phones had a 1.6 body line height between their lines */
+h2, h3 { line-height: 1.2; }
+.faq summary { line-height: 1.3; }
+/* standalone text links get a taller tap area (were 20px tall) */
+.inside-copy .text-link { display: inline-block; padding: 12px 0; }
+/* "Our books" in the footer was a full-width block link; now only the words are the link */
+.foot-books { display: block; width: fit-content; }
+@media (max-width: 900px) {
+  /* footer links were 21-22px tall and 30px apart on phones */
+  .foot-mail, .foot-social { padding: 7px 0; }
+  .foot-mail { margin-top: 8px; }
+  .foot-books { margin-top: 0; }
+  .foot-contact { gap: 2px; align-items: flex-start; }
+  .foot-contact > span:last-of-type { margin-top: 10px; }
+}
+@media (max-width: 600px) {
+  /* facts strip: an even 2 x 2 grid instead of a ragged 2 + 1 + 1 wrap */
+  .facts ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  /* the long review reads easier left-aligned and a little smaller on a phone */
+  .review-inner { text-align: left; }
+  .review blockquote p { font-size: 19px; line-height: 1.45; }
+}
