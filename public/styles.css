@@ -751,3 +751,7 @@ h2, h3 { line-height: 1.2; }
   .review-inner { text-align: left; }
   .review blockquote p { font-size: 19px; line-height: 1.45; }
 }
+/* 5 Dec: deal notes trimmed; the why + $19 math sit in a closed fold under the button */
+.deal-date { margin-top: 8px; }
+.deal-why { max-width: 46em; margin-top: 28px; }
+.deal-why .deal-note { margin: 0 0 12px; }
