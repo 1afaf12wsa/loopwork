@@ -130,7 +130,8 @@ document.querySelectorAll('.apply-form').forEach(setupApplyForm);
   });
 })();
 
-// Earnings example, worked out at a real rate: Bridget's reel got 2,209 views and 7 people bought her book.
+// Earnings example, worked out at a real rate: Bridget's reel (2,209 views) and 3 stories (about 2,200 views) about her book,
+// 52 copies sold so far (7 on Whop at launch, about 45 on Amazon). His pick 6 Dec 2026.
 // Earnings use the deal note's ratios: $17.80 of $19 with the one-time fee, $8.90 on 50/50 (store fees about 6%).
 // The one-time fee is $199 for anyone starting by 31 Dec 2026, then $290. It is shown as a fee, not subtracted.
 (function setupEarn() {
@@ -143,7 +144,7 @@ document.querySelectorAll('.apply-form').forEach(setupApplyForm);
   const rows = document.querySelectorAll('#earn-rows tr');
   const even = document.getElementById('earn-even');
   if (!f || !p || !rows.length) return;
-  const RATE = 7 / 2209;
+  const RATE = 52 / 4409;
   // $199 a book if they start by 31 December 2026, $290 from 1 January 2027.
   const FEE = Date.now() < Date.parse('2027-01-01T12:00:00Z') ? 199 : 290;
   const OWN = 17.80 / 19;
