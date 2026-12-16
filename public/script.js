@@ -131,7 +131,7 @@ document.querySelectorAll('.apply-form').forEach(setupApplyForm);
 })();
 
 // Earnings example, worked out at a real rate: Bridget's reel (2,209 views) and 3 stories (about 2,200 views) about her book,
-// 52 copies sold so far (7 on Whop at launch, about 45 on Amazon). His pick 6 Dec 2026.
+// her first 52 copies. Total is 97 since 16 Dec 2026, but the rate stays at the first 52 on purpose.
 // Earnings use the deal note's ratios: $17.80 of $19 with the one-time fee, $8.90 on 50/50 (store fees about 6%).
 // The one-time fee is $199 for anyone starting by 31 Dec 2026, then $290. It is shown as a fee, not subtracted.
 (function setupEarn() {
