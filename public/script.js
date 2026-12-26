@@ -133,7 +133,7 @@ document.querySelectorAll('.apply-form').forEach(setupApplyForm);
 // Earnings example, worked out at a real rate: Bridget's reel (2,209 views) and 3 stories (about 2,200 views) about her book,
 // her first 52 copies. Total is 105 since 17 Dec 2026 (97 Amazon + 8 Whop), but the rate stays at the first 52 on purpose.
 // Earnings use the deal note's ratios: $17.80 of $19 with the one-time fee, $8.90 on 50/50 (store fees about 6%).
-// The one-time fee is $199 for anyone starting by 31 Dec 2026, then $290. It is shown as a fee, not subtracted.
+// The one-time fee is $199. It is shown as a fee, not subtracted.
 (function setupEarn() {
   const f = document.getElementById('earn-f');
   const c = document.getElementById('earn-c');
@@ -145,8 +145,8 @@ document.querySelectorAll('.apply-form').forEach(setupApplyForm);
   const even = document.getElementById('earn-even');
   if (!f || !p || !rows.length) return;
   const RATE = 52 / 4409;
-  // $199 a book if they start by 31 December 2026, $290 from 1 January 2027.
-  const FEE = Date.now() < Date.parse('2027-01-01T12:00:00Z') ? 199 : 290;
+  // $199 a book, no end date (decided 26 Dec 2026).
+  const FEE = 199;
   const OWN = 17.80 / 19;
   const SPLIT = OWN * 0.5;
   const SPLIT_NAME = '50/50';

@@ -14,8 +14,8 @@ header = priv[priv.index('<header class="nav">'):priv.index('</header>') + len('
 footer = priv[priv.index('<footer class="footer">'):priv.index('</footer>') + len('</footer>')]
 script_tag = re.search(r'<script src="/script.js[^"]*"></script>', priv).group(0)
 
-UPDATED_EN = '1 December 2026'
-UPDATED_PL = '1 grudnia 2026'
+UPDATED_EN = '26 December 2026'
+UPDATED_PL = '26 grudnia 2026'
 
 def toc(body, label):
     # A linked contents list built from the numbered sections, placed before the first one.
@@ -74,7 +74,7 @@ TERMS = '''
 
   <h2 id="own">6. Own it outright (one-time fee)</h2>
   <ul>
-    <li>You pay a one-time fee per book and keep every sale, after store fees. The fee is $199 a book for your first 3 books if you start by 31 December 2026. From 1 January 2027 it is $290 a book. We confirm your price in writing before you pay anything.</li>
+    <li>You pay a one-time fee per book and keep every sale, after store fees. The fee is $199 a book for your first 3 books. We confirm your price in writing before you pay anything.</li>
     <li>You pay half when you start and half when you approve the finished book. Payments go through Whop.</li>
     <li>You get two review rounds plus a typo check.</li>
     <li>Once you have paid in full, the book is yours to sell or give away anywhere. We set up the sales page in your own Whop account and give you the final files.</li>
@@ -170,7 +170,7 @@ REG = '''
 
   <h2 id="na-wlasnosc">6. Wariant „Książka na własność” (jednorazowa opłata)</h2>
   <ul>
-    <li>Płacisz jednorazową opłatę za książkę i zatrzymujesz całą sprzedaż, po opłatach sklepu. Opłata wynosi 199 USD za książkę za Twoje pierwsze 3 książki, jeśli zaczniesz do 31 grudnia 2026 r. Od 1 stycznia 2027 r. wynosi 290 USD za książkę. Zanim cokolwiek zapłacisz, potwierdzamy Twoją cenę na piśmie.</li>
+    <li>Płacisz jednorazową opłatę za książkę i zatrzymujesz całą sprzedaż, po opłatach sklepu. Opłata wynosi 199 USD za książkę za Twoje pierwsze 3 książki. Zanim cokolwiek zapłacisz, potwierdzamy Twoją cenę na piśmie.</li>
     <li>Płacisz połowę na start i połowę po zaakceptowaniu gotowej książki. Płatności przechodzą przez Whop.</li>
     <li>Masz dwie rundy poprawek oraz korektę literówek.</li>
     <li>Po zapłacie całości książka należy do Ciebie: możesz ją sprzedawać lub rozdawać gdziekolwiek. Konfigurujemy stronę sprzedaży na Twoim własnym koncie Whop i przekazujemy Ci pliki końcowe.</li>
