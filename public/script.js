@@ -26,7 +26,7 @@ function setupApplyForm(form) {
 
     note.classList.remove('is-error', 'is-success');
 
-    // The handle is what we read to write the chapter, so ask for it before sending.
+    // The handle is what we read to make the free pages, so ask for it before sending.
     if (handleInput && !handle.replace(/^@+/, '')) {
       showError(HANDLE_MISSING, handleInput);
       return;
@@ -64,7 +64,7 @@ function setupApplyForm(form) {
       buttonLabel.textContent = 'Got it';
       note.textContent = data.duplicate
         ? "You're already on our list, we'll be in touch shortly."
-        : "Thanks. We'll read your posts and come back with a book idea and a free chapter.";
+        : "Thanks. We'll read your posts and come back with a book idea and three free pages.";
       note.classList.add('is-success');
     } catch (_) {
       button.disabled = false;

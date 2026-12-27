@@ -59,7 +59,7 @@ async function sendNotification(env, entry) {
 
   const handle = (entry.company || '').trim().replace(/^@/, '');
   const lines = [
-    'Someone asked for a free sample chapter on loopworkbooks.com.',
+    'Someone asked for the 3 free pages on loopworkbooks.com.',
     '',
     `Handle: ${entry.company || '(not given)'}`,
     handle ? `Instagram: https://www.instagram.com/${encodeURIComponent(handle)}/` : null,
@@ -81,7 +81,7 @@ async function sendNotification(env, entry) {
         from: env.NOTIFY_FROM || 'Loopwork website <hello@loopworkbooks.com>',
         to: [env.NOTIFY_EMAIL || 'loopworkinfos@gmail.com'],
         reply_to: entry.email,
-        subject: `Free chapter request: ${entry.company || entry.email}${entry.source ? ` (${entry.source})` : ''}`,
+        subject: `Free pages request: ${entry.company || entry.email}${entry.source ? ` (${entry.source})` : ''}`,
         text: lines.join('\n'),
       }),
     });
@@ -110,7 +110,7 @@ export async function handleWaitlist(request, env) {
   // Answer as if it worked, so the bot has nothing to learn.
   if (website) return json({ ok: true, position: 0 });
 
-  // The handle is what we read to write the free chapter, so it is required.
+  // The handle is what we read to make the free pages, so it is required.
   if (typeof company !== 'string' || !company.trim().replace(/^@+/, '')) {
     return json({ ok: false, error: 'Please add your Instagram handle, so we know whose posts to read.' }, 400);
   }

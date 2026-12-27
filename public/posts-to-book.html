@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Is there a book in your posts? | Loopwork</title>
+<meta name="description" content="Paste your post titles and see them sorted into the chapters of a book. Free, and nothing leaves your browser.">
+<link rel="icon" href="/favicon.svg?v=20261203a" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=20261203a" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261203a">
+<link rel="canonical" href="https://loopworkbooks.com/posts-to-book">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loopworkbooks.com/posts-to-book">
+<meta property="og:title" content="Is there a book in your posts?">
+<meta property="og:description" content="Paste your post titles and see them sorted into the chapters of a book. Free, and nothing leaves your browser.">
+<meta property="og:image" content="https://loopworkbooks.com/img/og-card-8.jpg">
+<meta property="og:site_name" content="Loopwork Books">
+<link rel="stylesheet" href="/posts-to-book.css?v=20261227a">
+<script defer src="/posts-to-book.js?v=20261227a"></script>
+</head>
+<body>
+<header><div><a class="home" href="/" aria-label="Loopwork home page"><strong><svg viewBox="3 3.1 58 58" width="30" height="30" aria-hidden="true"><g fill="none" stroke-linecap="butt" stroke-linejoin="round" stroke-width="5.4"><mask id="lw-cross" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M24 27.6L40 12.4" stroke="#000" stroke-width="8.0"/></mask><g mask="url(#lw-cross)"><path stroke="#e0708f" d="M32 20 C26.8 15.1 22.4 10.6 16.8 10.6 C11.4 10.6 7.6 14.8 7.6 20 C7.6 25.2 11.4 29.4 16.8 29.4 C22.4 29.4 26.8 24.9 32 20"/><path stroke="#3a2233" d="M32 20 C37.2 24.9 41.6 29.4 47.2 29.4 C52.6 29.4 56.4 25.2 56.4 20 C56.4 14.8 52.6 10.6 47.2 10.6 C41.6 10.6 37.2 15.1 32 20"/></g><path stroke="#e0708f" d="M32 20 C26.8 24.9 22.4 29.4 16.8 29.4 C11.4 29.4 7.6 25.2 7.6 20"/><path stroke="#3a2233" d="M32 20 C37.2 15.1 41.6 10.6 47.2 10.6 C52.6 10.6 56.4 14.8 56.4 20"/></g><path fill="#e0708f" stroke="#e0708f" stroke-width="1.6" stroke-linejoin="round" d="M30.25 42.2 C25.4 37.8 17 36.2 6.4 37.0 L6.4 50.6 C17 49.8 25.4 51.4 30.25 55.8 Z"/><path fill="#3a2233" stroke="#3a2233" stroke-width="1.6" stroke-linejoin="round" d="M33.75 42.2 C38.6 37.8 47 36.2 57.6 37.0 L57.6 50.6 C47 49.8 38.6 51.4 33.75 55.8 Z"/></svg> Loopwork</strong></a><small>Free book planner</small></div></header>
+<main>
+<h1>Is there a book <span>in your posts?</span></h1>
+<p class="intro">Turn your post titles into chapters. Move any post that feels out of place.</p>
+<noscript>Enable JavaScript to sort titles on this device.</noscript>
+<div class="layout">
+<section id="editor" aria-label="Your posts">
+<label for="topic">What do you teach?</label>
+<select id="topic"></select>
+<div class="line"><label for="titles">Post titles</label><small id="count"></small></div>
+<p id="hint">One per line. We keep the first 15 unique titles and cut at |.</p>
+<textarea rows="7" id="titles" dir="auto" spellcheck="false" autocomplete="off" aria-describedby="hint count"></textarea>
+<details id="samples"><summary>Choose from example posts</summary>
+<button id="all" class="plain">Select all examples</button>
+<div id="choices"></div></details>
+<p id="notice" role="status"></p>
+<button id="build">Make my contents page</button>
+<p class="privacy">Your titles stay in this browser. Nothing uploads.</p>
+<p>We use English words to group posts and suggest an order.</p>
+</section>
+<div id="output">
+<article aria-labelledby="heading">
+<div class="line kicker"><b id="subject"></b><span id="mode"></span></div>
+<h2 id="heading" tabindex="-1">Contents</h2>
+<ol id="rows" role="list"></ol>
+<div class="line foot"><b>Loopwork</b><span id="pages"></span></div>
+</article>
+<div id="actions" hidden>
+<p id="explain"></p>
+<div class="sample">
+<p>We’ll make the first three pages of your book for free.</p>
+<a id="sampleLink">Get my 3 free pages</a>
+</div>
+<div class="buttons"><button id="print">Print or save as PDF</button></div>
+<h2 class="sort">Sort your posts</h2>
+<p>Check each match. Move posts to the same chapter to merge groups. Empty chapters stay off the page.</p>
+<label for="suggestions">Choose a ready-made name</label>
+<select id="suggestions"></select>
+<label for="chapter">New chapter name</label>
+<input id="chapter" maxlength="60" placeholder="2 to 5 words" autocomplete="off">
+<button id="add">Add chapter</button>
+<p id="saved" role="status"></p>
+<div id="moves"></div>
+</div>
+<button id="demo" class="plain">Try these example posts</button>
+</div>
+</div>
+<footer><a href="/">Loopwork home page</a><a href="/books">Our books</a><a href="/privacy">Privacy</a><a href="mailto:hello@loopworkbooks.com">hello@loopworkbooks.com</a></footer>
+</main>
+</body></html>
+

@@ -14,8 +14,8 @@ header = priv[priv.index('<header class="nav">'):priv.index('</header>') + len('
 footer = priv[priv.index('<footer class="footer">'):priv.index('</footer>') + len('</footer>')]
 script_tag = re.search(r'<script src="/script.js[^"]*"></script>', priv).group(0)
 
-UPDATED_EN = '26 December 2026'
-UPDATED_PL = '26 grudnia 2026'
+UPDATED_EN = '27 December 2026'
+UPDATED_PL = '27 grudnia 2026'
 
 def toc(body, label):
     # A linked contents list built from the numbered sections, placed before the first one.
@@ -43,7 +43,7 @@ def page(path, lang, title, body):
 TERMS = '''
   <h1 class="page-h1">Terms</h1>
   <p class="legal-meta">Last updated ''' + UPDATED_EN + '''. Polish version: <a href="/regulamin" lang="pl">Regulamin</a>. Refunds in short: <a href="/refunds">Refunds</a>.</p>
-  <p>These terms explain how working with Loopwork works: asking for a free chapter, the two ways to have a book made, payments and refunds, and buying one of the books we sell. Our <a href="/privacy">privacy notice</a> explains what we do with your data.</p>
+  <p>These terms explain how working with Loopwork works: asking for three free pages, the two ways to have a book made, payments and refunds, and buying one of the books we sell. Our <a href="/privacy">privacy notice</a> explains what we do with your data.</p>
 
   <h2 id="who">1. Who we are</h2>
   <p>Loopwork is run by Volodymyr Verbytskyi, Kielce, Poland, email <a href="mailto:hello@loopworkbooks.com">hello@loopworkbooks.com</a>. Loopwork is not a registered company: Volodymyr runs it as an individual under the Polish rules for unregistered activity (<span lang="pl">działalność nierejestrowana</span>).</p>
@@ -51,13 +51,13 @@ TERMS = '''
 
   <h2 id="website">2. Using this website</h2>
   <ul>
-    <li>The site is free to use. You need an up-to-date web browser, and an email address to ask for a free chapter.</li>
+    <li>The site is free to use. You need an up-to-date web browser, and an email address to ask for the free pages.</li>
     <li>When you send the form, you ask us to look at your public posts and reply to you about a possible book. That is all the form does. It ends once we have replied, or earlier if you ask us to stop.</li>
     <li>Please don't send anything unlawful, or anyone else's details, through the form.</li>
   </ul>
 
-  <h2 id="free-chapter">3. The free chapter</h2>
-  <p>We read your public posts, suggest a book idea with an outline, and write and design one real chapter. It costs nothing, and you don't owe us anything for it. If you don't go ahead, we don't publish or sell that chapter anywhere.</p>
+  <h2 id="free-pages">3. The three free pages</h2>
+  <p>We read your public posts, suggest a book idea with an outline, and write and design three real pages. They cost nothing, and you don't owe us anything for them. If you don't go ahead, we don't publish or sell those pages anywhere. If we offered you a free chapter before 27 December 2026, you still get the chapter.</p>
 
   <h2 id="agreement">4. How we agree to work together</h2>
   <p>Before any work on the full book starts, we confirm in writing (an email is enough): the book, the deal you chose, the price or split, and that these terms apply. That exchange and these terms are our agreement. If we also sign a separate written agreement with you, it applies wherever it differs from these terms.</p>
@@ -83,7 +83,7 @@ TERMS = '''
 
   <h2 id="timing">7. Timing and changes</h2>
   <ul>
-    <li>The free chapter usually takes a few days. A full first draft takes about two weeks, then as long as your reviews take. These are estimates, not fixed deadlines. If something delays us, we tell you.</li>
+    <li>The three free pages usually take a few days. A full first draft takes about two weeks, then as long as your reviews take. These are estimates, not fixed deadlines. If something delays us, we tell you.</li>
     <li>Changes beyond the review rounds of your deal, new chapters, or a new edition later are agreed with you before we do them.</li>
   </ul>
 
@@ -139,7 +139,7 @@ TERMS = '''
 REG = '''
   <h1 class="page-h1">Regulamin</h1>
   <p class="legal-meta">Ostatnia aktualizacja: ''' + UPDATED_PL + '''. Wersja angielska: <a href="/terms" lang="en">Terms</a>.</p>
-  <p>Ten regulamin opisuje, jak wygląda współpraca z Loopwork: prośba o darmowy rozdział, dwa sposoby przygotowania książki, płatności i zwroty oraz zakup jednej z naszych książek. Informacje o danych osobowych są w <a href="/privacy" lang="en">polityce prywatności</a> (po angielsku).</p>
+  <p>Ten regulamin opisuje, jak wygląda współpraca z Loopwork: prośba o trzy darmowe strony, dwa sposoby przygotowania książki, płatności i zwroty oraz zakup jednej z naszych książek. Informacje o danych osobowych są w <a href="/privacy" lang="en">polityce prywatności</a> (po angielsku).</p>
 
   <h2 id="kim-jestesmy">1. Kim jesteśmy</h2>
   <p>Loopwork prowadzi Volodymyr Verbytskyi, Kielce, Polska, e-mail <a href="mailto:hello@loopworkbooks.com">hello@loopworkbooks.com</a>. Loopwork nie jest zarejestrowaną firmą: Volodymyr prowadzi ją jako osoba fizyczna w ramach działalności nierejestrowanej.</p>
@@ -147,13 +147,13 @@ REG = '''
 
   <h2 id="strona">2. Korzystanie ze strony</h2>
   <ul>
-    <li>Strona jest bezpłatna. Potrzebujesz aktualnej przeglądarki internetowej, a do prośby o darmowy rozdział także adresu e-mail.</li>
+    <li>Strona jest bezpłatna. Potrzebujesz aktualnej przeglądarki internetowej, a do prośby o darmowe strony także adresu e-mail.</li>
     <li>Wysyłając formularz, prosisz nas o przejrzenie Twoich publicznych postów i odpowiedź w sprawie możliwej książki. Formularz służy tylko do tego. Ta usługa kończy się, gdy odpowiemy, albo wcześniej, jeśli poprosisz nas o zaprzestanie kontaktu.</li>
     <li>Nie przesyłaj przez formularz treści niezgodnych z prawem ani danych innych osób.</li>
   </ul>
 
-  <h2 id="darmowy-rozdzial">3. Darmowy rozdział</h2>
-  <p>Czytamy Twoje publiczne posty, proponujemy pomysł na książkę z konspektem oraz piszemy i projektujemy jeden prawdziwy rozdział. Jest bezpłatny i nic nam za niego nie jesteś winien. Jeśli nie zdecydujesz się na współpracę, nie publikujemy ani nie sprzedajemy tego rozdziału.</p>
+  <h2 id="darmowe-strony">3. Trzy darmowe strony</h2>
+  <p>Czytamy Twoje publiczne posty, proponujemy pomysł na książkę z konspektem oraz piszemy i projektujemy trzy prawdziwe strony. Są bezpłatne i nic nam za nie nie jesteś winien. Jeśli nie zdecydujesz się na współpracę, nie publikujemy ani nie sprzedajemy tych stron. Jeśli przed 27 grudnia 2026 zaproponowaliśmy Ci darmowy rozdział, nadal go otrzymasz.</p>
 
   <h2 id="umowa">4. Jak zawieramy umowę</h2>
   <p>Zanim zaczniemy pracę nad całą książką, potwierdzamy na piśmie (wystarczy e-mail): książkę, wybrany wariant, cenę albo podział i to, że obowiązuje ten regulamin. Ta wymiana wiadomości razem z regulaminem jest naszą umową. Jeśli podpiszemy z Tobą osobną umowę pisemną, ma ona pierwszeństwo tam, gdzie różni się od regulaminu.</p>
@@ -179,7 +179,7 @@ REG = '''
 
   <h2 id="terminy">7. Terminy i zmiany</h2>
   <ul>
-    <li>Darmowy rozdział zwykle zajmuje kilka dni. Pierwsza pełna wersja książki zajmuje około dwóch tygodni, a potem tyle, ile trwają Twoje poprawki. To szacunki, a nie sztywne terminy. Jeśli coś nas opóźni, informujemy Cię o tym.</li>
+    <li>Trzy darmowe strony zwykle zajmują kilka dni. Pierwsza pełna wersja książki zajmuje około dwóch tygodni, a potem tyle, ile trwają Twoje poprawki. To szacunki, a nie sztywne terminy. Jeśli coś nas opóźni, informujemy Cię o tym.</li>
     <li>Zmiany wykraczające poza rundy poprawek Twojego wariantu, nowe rozdziały lub późniejsze nowe wydanie uzgadniamy z Tobą przed wykonaniem.</li>
   </ul>
 
